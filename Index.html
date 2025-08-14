@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Sehrli 3 ta Eshik</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0; padding: 0; box-sizing: border-box;
+      width: 100vw; min-height: 100vh;
+      background: radial-gradient(circle at 70% 0%, #ffd1db 0%, #e8eaf6 100%);
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+    body {
+      min-height: 100vh; min-width: 100vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .center-outer {
+      width: 100vw; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+    }
+    .menu-title {
+      font-size: 1.37rem;
+      font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+      font-weight: 600; color: #c81e63;
+      letter-spacing: 0.01em; margin-bottom: 2.2vw; margin-top: 8vw;
+      text-align: center; text-shadow: 0 1px 7px #fff7, 0 4px 22px #d1266a33;
+      user-select: none;
+    }
+    @media (max-width: 600px) { .menu-title { font-size: 1.08rem; margin-top: 14vw; } }
+    .doors-row {
+      display: flex; justify-content: center; align-items: flex-end; gap: 4vw; padding: 0;
+      box-sizing: border-box; width: 100vw; max-width: 100vw; margin-bottom: 4vw;
+    }
+    .scene {
+      width: 28vw; min-width: 82px; max-width: 120px; height: 47vw; min-height: 132px; max-height: 215px;
+      perspective: 1200px; display: flex; align-items: flex-end; justify-content: center;
+      position: relative; padding-bottom: 10px;
+    }
+    .floor {position: absolute;bottom: 0;left: 0;width: 100%;height: 13%;
+      background: linear-gradient(90deg, #e5b8b7 30%, #bdbdbd 100%);
+      border-top-left-radius: 30px 10px; border-top-right-radius: 30px 10px;
+      box-shadow: 0 7px 24px 0 #fa87b377, 0 30px 40px 0 #5553; z-index: 0;}
+    .door-frame { width: 84%; height: 85%; min-width: 60px; min-height: 90px; background: #fff6f6ee;
+      border-radius: 16px 16px 10px 10px/22px 22px 13px 13px;
+      box-shadow: 0 5px 28px #e6c8c633, 0 1px 6px #c6b5b544; position: relative; z-index: 1;
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; }
+    .door { width: 86%; height: 89%; min-width: 48px; min-height: 80px;
+      background: var(--door-bg, #fff);
+      border-radius: 12px 12px 8px 8px/16px 16px 9px 9px;
+      box-shadow: 0 4px 18px #b87d8c85, 0 1px 6px #a4784544; position: absolute; bottom: 6px; left: 7%;
+      transform-origin: left center; transition: transform 1.15s cubic-bezier(.77,0,.18,1.1); z-index: 2;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; overflow: visible; touch-action: manipulation;}
+    .door.open {transform: rotateY(-88deg);box-shadow: 12px 0 22px 0 #ffb3c2bf, 0 3px 6px #8d6e6344;}
+    .door-panel {width: 92%;height: 17%;min-height: 7px;margin: 0 auto 7% auto;
+      background: var(--panel-bg, #d7b1b1);border-radius: 4px 4px 3px 3px/6px 6px 3px 3px;
+      box-shadow: 0 1px 3px #e1b7c0cc;opacity: 0.23;}
+    .knob-area { position: absolute; right: 10%; bottom: 36%; z-index: 10; display: flex; align-items: center; }
+    .knob { width: 16px; height: 16px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe082 75%, #bfa920 100%);
+      border: 1.2px solid #b59f4c; box-shadow: 0 1px 8px #ffe082cc, 0 0 0 2px #fff2;
+      display: flex; align-items: center; justify-content: center; transition: box-shadow 0.16s;
+      cursor: pointer; position: relative; outline: none; }
+    .knob:active, .knob:focus { box-shadow: 0 1px 10px #ffe082ee, 0 0 0 3px #fff5;}
+    .keyhole { width: 4px; height: 10px; background: #a99d6e; border-radius: 3px/5px;
+      position: absolute; left: 20px; top: 2px; box-shadow: 0 1px 2px #0002;
+      display: flex; align-items: center; justify-content: center; }
+    .keyhole:after { content: ''; display: block; width: 2px; height: 3px; background: #6d6545;
+      border-radius: 1px; margin: 0 auto; margin-top: 1px;}
+    .door-window { width: 32%; height: 25%; min-width: 12px; min-height: 8px;
+      background: linear-gradient(115deg, #ffe3f4 80%, #f3c7dd 100%);
+      border-radius: 8px 8px 5px 5px/12px 12px 6px 6px; border: 1.5px solid #f9c8e8;
+      box-shadow: 0 1px 6px #f3c7dd77; position: absolute; top: 12%; left: 50%;
+      transform: translateX(-50%); z-index: 3; overflow: hidden; display: flex; align-items: flex-end; justify-content: center;}
+    .window-reflections { position: absolute; left: 20%; top: 30%; width: 30%; height: 48%;
+      background: linear-gradient(122deg, #fff8 70%, #fff0 100%); border-radius: 8px; opacity: 0.24; transform: rotate(-11deg);}
+    .door-shadow { position: absolute; width: 84%; height: 9%; left: 8%; bottom: 0;
+      border-radius: 50%; background: radial-gradient(ellipse at center, #e3b5ca55 0%, #00000008 80%, transparent 100%);
+      filter: blur(1.2px); z-index: 0; pointer-events: none;}
+    .welcome { position: absolute; bottom: 11%; left: 0; right: 0; text-align: center; color: #d1266a;
+      font-size: 2.15rem; font-family: 'Montserrat', 'Inter', Arial, sans-serif; font-weight: 600; letter-spacing: .01em;
+      opacity: 0; pointer-events: none; transition: opacity .7s cubic-bezier(.4,0,.7,1.5); z-index: 10;
+      text-shadow: 0 2px 10px #fff6, 0 2px 12px #d1266a22; user-select: none; line-height: 1.12;}
+    .welcome.show { opacity: 1; pointer-events: auto;}
+    .door.white { --door-bg: linear-gradient(120deg, #fff 0%, #eaeaea 100%); --panel-bg: #e2cfd0;}
+    .door.black { --door-bg: linear-gradient(120deg, #231f2b 0%, #6e4f80 100%); --panel-bg: #4e3954;}
+    .door.bordo { --door-bg: linear-gradient(120deg, #a92b61 0%, #f66882 100%); --panel-bg: #7f2842;}
+    .scene:after { content: ""; display: block; position: absolute; top: 8%; left: 15%; width: 70%; height: 13%; border-radius: 50%;
+      background: radial-gradient(circle, #fff9, #ffd1db66, transparent 80%); z-index: 4; pointer-events: none; opacity: 0.8; filter: blur(1.4px);}
+    .modal {display: none; position: fixed; z-index: 99; left: 0; top: 0; width: 100vw; height: 100vh; background: rgba(241, 179, 204, 0.73);
+      align-items: center; justify-content: center; animation: fadeIn .4s;}
+    .modal.show { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-content {background: linear-gradient(120deg, #ffe4ef 60%, #f4c9e7 100%); border-radius: 21px; box-shadow: 0 4px 28px #d1266a30;
+      padding: 28px 20px 18px 20px; text-align: center; min-width: 238px; max-width: 90vw; width: 82vw; position: relative;
+      border: 2px solid #e9a1c9; animation: popIn .6s cubic-bezier(.5,-0.13,.23,1.18);}
+    @keyframes popIn {from{transform:scale(.8);}to{transform:scale(1);}}
+    .modal-title { font-family: 'Montserrat', 'Inter', Arial, sans-serif; font-size: 1.22rem; font-weight: 600; color: #d1266a; margin-bottom: 20px; letter-spacing: .01em; text-align: center;}
+    .modal input { width: 90%; padding: 13px 15px; font-size: 1.18rem; border: 1.8px solid #e9a1c9; border-radius: 12px;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif; font-weight: 600; margin-bottom: 13px; outline: none; background: #fff9fa; color: #a92b61;
+      text-align:center; transition: border-color .16s; letter-spacing: 0.01em;}
+    .modal input:focus { border-color: #d1266a;}
+    .modal .btn {background: linear-gradient(90deg, #ec4899 60%, #ffe082 100%); color: #fff; font-weight: 700; font-size: 1.09rem;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif; border: none; border-radius: 10px; padding: 11px 26px; box-shadow: 0 2px 10px #fa87b355;
+      cursor: pointer; transition: background .15s; margin-bottom: 3px; letter-spacing: .01em;}
+    .modal .btn:active { background: #f472b6; }
+    .modal .msg { font-size: 1.20rem; font-family: 'Inter', 'Montserrat', Arial, sans-serif; font-weight: 600; color: #ec4899;
+      margin-bottom: 10px; margin-top: 10px; letter-spacing: .01em; transition: color 0.14s; text-align: center; line-height: 1.2;}
+    /* Surprise Final */
+    .surprise-block {
+      display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100vw; height: 100vh;
+      background: linear-gradient(145deg, #fff0f6 40%, #f8bbd0 100%);
+      align-items: center; justify-content: center; animation: fadeIn .8s; overflow-y: auto;
+    }
+    .surprise-block.show { display: flex; }
+    .surprise-inner {
+      max-width: 99vw; width: 100vw;
+      text-align: center; padding: 6vw 0 4vw 0; position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .surprise-heart {
+      font-size: 4vw;
+      margin-bottom: 2vw;
+      animation: heartBeat 1.2s infinite alternate;
+      color: #e91e63;
+      filter: drop-shadow(0 1px 10px #f06292cc);
+    }
+    @keyframes heartBeat {
+      0% { transform: scale(1);}
+      100% { transform: scale(1.10);}
+    }
+    .surprise-title {
+      font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #e91e63;
+      margin-bottom: 1.5vw;
+      margin-top: 1vw;
+      letter-spacing: .03em;
+      line-height: 1.13;
+      text-shadow: 0 6px 24px #f0629222;
+      filter: drop-shadow(0 9px 20px #e91e6322);
+      user-select: text;
+    }
+    .surprise-poem {
+      max-width: 600px;
+      margin: 0 auto 3vw auto;
+      font-size: 1.28rem;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      font-weight: 500;
+      color: #a92b61;
+      background: rgba(255,255,255,0.81);
+      border-radius: 23px;
+      padding: 2vw 4vw 2vw 4vw;
+      box-shadow: 0 4px 22px #f8bbd055;
+      letter-spacing: 0.01em;
+      line-height: 1.55;
+      text-align: center;
+      backdrop-filter: blur(2px);
+      user-select: text;
+    }
+    .surprise-close-btn {
+      margin-top: 2vw;
+      background: linear-gradient(90deg, #ec4899 60%, #ffe082 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 38px;
+      box-shadow: 0 2px 10px #fa87b355;
+      cursor: pointer;
+      transition: background .14s;
+      letter-spacing: .01em;
+      outline: none;
+    }
+    .surprise-close-btn:active { background: #f06292; }
+    @media (max-width: 900px) { .scene { width: 31vw; max-width: 31vw; height: 44vw; max-height: 44vw; min-width: 63px; min-height: 95px; }
+      .doors-row { gap: 2vw; }.surprise-title{ font-size:1.36rem;} .surprise-poem{font-size:1.07rem;} }
+    @media (max-width: 700px) { .scene { width: 33vw; max-width: 33vw; height: 43vw; max-height: 43vw; min-width: 50px; min-height: 77px; }
+      .doors-row { gap: 1vw; } .surprise-title{ font-size:1.1rem;} .surprise-poem{font-size:0.98rem;} }
+    @media (max-width: 480px) {.center-outer { min-height: 97vh; }
+      .scene { width: 34vw; max-width: 36vw; min-width: 40px; height: 40vw; max-height: 43vw; min-height: 50px; }
+      .welcome { font-size: 1.15rem;}.modal-title { font-size: 1.01rem; }
+      .modal .msg { font-size: 1.0rem;}.surprise-title{ font-size:0.87rem;}
+      .surprise-poem{ font-size:0.81rem;}}
+    @media (max-width: 360px) {.scene { width: 40vw; min-width: 32px; height: 32vw; min-height: 38px; }}
+  </style>
+</head>
+<body>
+  <div class="center-outer">
+    <div class="menu-title">meni yoqtirgan rangimni top😁</div>
+    <div class="doors-row" id="doorsRow">
+      <!-- Oq Eshik -->
+      <div class="scene">
+        <div class="floor"></div>
+        <div class="door-frame">
+          <div class="door white" data-welcome="eey😒">
+            <div class="door-window"><div class="window-reflections"></div></div>
+            <div class="door-panel"></div>
+            <div class="door-panel" style="height:13%; margin-bottom:4%;"></div>
+            <div class="knob-area">
+              <div class="knob" tabindex="0" title="Tutqich"></div>
+              <div class="keyhole"></div>
+            </div>
+            <div class="door-shadow"></div>
+          </div>
+        </div>
+        <div class="welcome">eey😒</div>
+      </div>
+      <!-- Qora Eshik -->
+      <div class="scene">
+        <div class="floor"></div>
+        <div class="door-frame">
+          <div class="door black" data-welcome="oʻyy🤨">
+            <div class="door-window"><div class="window-reflections"></div></div>
+            <div class="door-panel"></div>
+            <div class="door-panel" style="height:13%; margin-bottom:4%;"></div>
+            <div class="knob-area">
+              <div class="knob" tabindex="0" title="Tutqich"></div>
+              <div class="keyhole"></div>
+            </div>
+            <div class="door-shadow"></div>
+          </div>
+        </div>
+        <div class="welcome">oʻyy🤨</div>
+      </div>
+      <!-- Bardoviy Eshik -->
+      <div class="scene">
+        <div class="floor"></div>
+        <div class="door-frame">
+          <div class="door bordo" data-welcome="Toʻgʻri🤗">
+            <div class="door-window"><div class="window-reflections"></div></div>
+            <div class="door-panel"></div>
+            <div class="door-panel" style="height:13%; margin-bottom:4%;"></div>
+            <div class="knob-area">
+              <div class="knob" tabindex="0" title="Tutqich"></div>
+              <div class="keyhole"></div>
+            </div>
+            <div class="door-shadow"></div>
+          </div>
+        </div>
+        <div class="welcome">Toʻgʻri🤗</div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal for bordo door -->
+  <div class="modal" id="bordoModal">
+    <div class="modal-content">
+      <div class="modal-title">Sehrli 2 ta soʻzni kiriting gulim😁</div>
+      <form id="secretForm" autocomplete="off">
+        <input type="text" id="secretInput" placeholder="Kod..." maxlength="30" autofocus />
+        <div class="msg" id="secretMsg"></div>
+        <button class="btn" type="submit">Yuborish</button>
+      </form>
+    </div>
+  </div>
+  <!-- Surprise Final Block -->
+  <div class="surprise-block" id="surpriseBlock" tabindex="-1">
+    <div class="surprise-inner">
+      <div class="surprise-heart">💖</div>
+      <div class="surprise-title">
+        Jonim oʻzimni oʻqiyotganingdan xursandman, afsus bu ancha oddiy boʻlib qoldi lekin chin qalbimdan bu ham🤗
+      </div>
+      <div class="surprise-poem">
+        <span style="font-size:2.1rem;">😍</span> <br><br>
+        <b>Seni juda kuchli sevaman♥️</b><br><br>
+        Seni har doim baxtli qilishni, kuldirib yurishni va <b>niyatlarimizga</b> birgalikda erishishimizni hohlayman😘<br><br>
+        Bu kichik "sarguzasht" faqat senga, yuragim egasiga bag‘ishlandi!<br><br>
+        <span style="font-size:1.7rem;">💌</span>
+      </div>
+      <button class="surprise-close-btn" id="surpriseCloseBtn">Boshiga qaytish</button>
+    </div>
+  </div>
+  <script>
+    // Door logic
+    document.querySelectorAll('.scene').forEach(function(scene, idx){
+      const door = scene.querySelector('.door');
+      const knob = scene.querySelector('.knob');
+      const welcome = scene.querySelector('.welcome');
+      let open = false;
+      function openDoor() {
+        if (!open) {
+          door.classList.add('open');
+          setTimeout(() => welcome.classList.add('show'), 600);
+          open = true;
+          if (door.classList.contains('bordo')) {
+            setTimeout(() => showBordoModal(), 900);
+          }
+        }
+      }
+      function closeDoor() {
+        if (open) {
+          door.classList.remove('open');
+          welcome.classList.remove('show');
+          open = false;
+          if (door.classList.contains('bordo')) {
+            closeBordoModal();
+          }
+        }
+      }
+      knob.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!open) openDoor();
+        else closeDoor();
+      });
+      knob.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          if (!open) openDoor();
+          else closeDoor();
+        }
+      });
+      scene.addEventListener('click', (e) => {
+        if(open && !door.contains(e.target) && !welcome.contains(e.target)) closeDoor();
+      });
+    });
+    // Modal logic & Surprise
+    const bordoModal = document.getElementById('bordoModal');
+    const secretForm = document.getElementById('secretForm');
+    const secretInput = document.getElementById('secretInput');
+    const secretMsg = document.getElementById('secretMsg');
+    const surpriseBlock = document.getElementById('surpriseBlock');
+    const surpriseCloseBtn = document.getElementById('surpriseCloseBtn');
+    let bordoOpen = false;
+    function showBordoModal() {
+      bordoModal.classList.add('show');
+      bordoOpen = true;
+      secretInput.value = '';
+      secretMsg.textContent = '';
+      secretMsg.style.color = '#ec4899';
+      setTimeout(()=>{secretInput.focus();}, 20);
+    }
+    function closeBordoModal() {
+      bordoModal.classList.remove('show');
+      bordoOpen = false;
+      secretInput.value = '';
+      secretMsg.textContent = '';
+      secretMsg.style.color = '#ec4899';
+    }
+    bordoModal.addEventListener('click', function(e) {
+      if (e.target === bordoModal) closeBordoModal();
+    });
+    secretForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      let value = secretInput.value.trim();
+      if (value.toLowerCase() === 'norbek akoo') {
+        secretMsg.textContent = 'malades😁';
+        secretMsg.style.color = '#16a34a';
+        setTimeout(function(){
+          closeBordoModal();
+          setTimeout(showSurpriseBlock, 500);
+        }, 1100);
+      } else {
+        secretMsg.textContent = "ee oʻlmabsan notoʻgʻri🤨";
+        secretMsg.style.color = '#e11d48';
+      }
+    });
+    window.addEventListener('keydown', function(e){
+      if (bordoOpen && e.key === "Escape") closeBordoModal();
+      if (surpriseBlock.classList.contains('show') && e.key === "Escape") hideSurpriseBlock();
+    });
+    // Surprise Final Block
+    function showSurpriseBlock() {
+      surpriseBlock.classList.add('show');
+      surpriseBlock.focus();
+    }
+    function hideSurpriseBlock() {
+      surpriseBlock.classList.remove('show');
+      setTimeout(() => { window.scrollTo(0,0); location.reload(); }, 250);
+    }
+    surpriseCloseBtn.addEventListener('click', hideSurpriseBlock);
+    surpriseBlock.addEventListener('click', function(e) {
+      if (e.target === surpriseBlock) hideSurpriseBlock();
+    });
+    // For mobile: prevent scroll zoom
+    document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+  </script>
+</body>
+</html>
